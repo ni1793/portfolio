@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corporate Visual Archive | NI1793</title>
+    <title>Corporate Visual Archive | NI — 企業視覺設計與合作</title>
+    <meta name="description" content="NI 商業視覺設計作品集。國際汽車品牌型錄、行銷視覺、實體物料與角色設計經驗，開放專案委託與長期設計合作。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Rufina:wght@400;700&display=swap" rel="stylesheet">
@@ -447,16 +448,77 @@
             }
         }
         
+
+        /* Commercial positioning — retain the original editorial visual system */
+        html { scroll-behavior: smooth; }
+        #prologue { margin-top: 190px; margin-bottom: 140px; }
+        .intro-eyebrow { font: 500 11px/1.6 var(--font-en-sans); letter-spacing: .19em; color: var(--text-light); margin-bottom: 24px; }
+        #prologue .intro-context { font-size: 12px; text-align: center; margin: 20px 0 0; color: var(--text-light); }
+        .intro-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .archive-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 26px; border: 1px solid #ccc; border-radius: 50px; padding: 10px 22px; text-decoration: none; color: var(--text-main); font-size: 13px; transition: background .2s, color .2s; }
+        .archive-link.primary { background: var(--text-main); border-color: var(--text-main); color: white; }
+        .archive-link:hover { background: #e9eadc; color: var(--text-main); }
+        .project-facts { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--border-color); }
+        .project-facts div { margin: 0 0 12px; }
+        .project-facts dt { font-size: 11px; font-weight: 500; color: #696b40; letter-spacing: .08em; }
+        .project-facts dd { margin: 2px 0 0; font-size: 13px; color: var(--text-main); line-height: 1.7; }
+        .mascot-description { width: 70%; }
+        .mascot-text-row .mascot-description p { max-width: none; }
+        .mascot-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+        .gallery-caption { display: block; font-size: 11px; color: var(--text-light); padding: 8px 10px; background: #fff; letter-spacing: .03em; }
+        .service-intro { max-width: 680px; margin: -35px 0 45px; color: var(--text-light); font-size: 15px; }
+        .services-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--border-color); }
+        .service-item { padding: 32px 30px 34px 0; border-bottom: 1px solid var(--border-color); }
+        .service-item:nth-child(even) { border-left: 1px solid var(--border-color); padding-left: 34px; }
+        .service-index, .collaboration-note span, .contact-kicker { font: 500 11px/1.7 var(--font-en-sans); letter-spacing: .14em; color: #696b40; }
+        .service-item h3 { font-size: 20px; font-weight: 500; margin: 10px 0 12px; letter-spacing: .06em; }
+        .service-item p { margin: 0; font-size: 14px; color: var(--text-light); line-height: 2; }
+        .collaboration-note { display: flex; align-items: baseline; gap: 24px; margin-top: 26px; }
+        .collaboration-note span { flex-shrink: 0; }
+        .collaboration-note p { color: var(--text-light); font-size: 13px; margin: 0; }
+        #services, #contact { scroll-margin-top: 90px; }
+        #contact { margin-bottom: 55px; }
+        .contact-panel { background: #222; color: #FAFAFA; padding: clamp(28px, 5vw, 70px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px 5%; align-items: end; }
+        .contact-kicker { grid-column: 1/-1; color: #c9cb9a; }
+        .contact-panel h2 { margin: 0; font: italic 700 clamp(42px, 5.5vw, 78px)/1.05 var(--font-en-serif); }
+        .contact-detail p { font-size: 14px; color: #d1d1d1; margin: 0 0 25px; line-height: 2; }
+        .contact-email { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; padding: 14px 0; border-top: 1px solid #666; border-bottom: 1px solid #666; color: #fff; font: 400 15px/1.5 var(--font-en-sans); overflow-wrap: anywhere; }
+        .contact-email:hover { color: #c9cb9a; }
+        .archive-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 25px; color: var(--text-light); font: 500 10px/1.6 var(--font-en-sans); letter-spacing: .1em; }
+        .archive-footer a { color: var(--text-main); text-decoration: none; font-family: var(--font-tw); }
+        a:focus-visible, button:focus-visible { outline: 2px solid #696b40; outline-offset: 4px; }
+        @media (max-width: 768px) {
+            #prologue { margin-top: 145px; margin-bottom: 100px; }
+            #prologue .subtitle { font-size: 15px; letter-spacing: 2px; }
+            .mascot-description { width: 100%; }
+            .mascot-facts { grid-template-columns: 1fr; gap: 0; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-item, .service-item:nth-child(even) { padding: 24px 0; border-left: 0; }
+            .collaboration-note { flex-direction: column; gap: 8px; }
+            .contact-panel { grid-template-columns: 1fr; gap: 22px; }
+            .contact-email { font-size: 13px; }
+            .section-en-title { font-size: 36px; }
+            .section-header { margin-bottom: 55px; }
+            section { margin-bottom: 110px; }
+            .service-intro { margin-top: -15px; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
 </head>
 <body>
 
-    <a href="https://ni1793.github.io/portfolio/" class="back-btn">← Back</a>
+    <a href="./index.html" class="back-btn">← Back</a>
 
     <section id="prologue">
+        <div class="intro-eyebrow">COMMERCIAL DESIGN &amp; VISUAL SOLUTIONS</div>
         <h1>Corporate Visual Archive</h1>
         <div class="subtitle">企業視覺統籌與跨媒材實踐</div>
-        <p>在集團旗下 Alfa Romeo、Citroen、Jeep、Peugeot 四大國際汽車品牌間切換。從嚴謹的車輛資訊架構梳理、立體品牌周邊的材質轉譯，到高張力的數位視覺宣傳。褪去繁複的裝飾，以純粹的視覺對比與網格系統，確保每一次的設計產出皆精準傳達各品牌的獨特核心，並維持極高的跨媒材執行品質。</p>
+        <p>以品牌規範為基礎，將複雜資訊與商業需求轉化為清晰、一致且可落地的視覺設計。具備 Alfa Romeo、Citroën、Jeep、PEUGEOT 四大國際汽車品牌相關專案經驗，涵蓋產品型錄、品牌行銷、活動視覺及實體周邊。</p>
+        <p class="intro-context">以下為任職期間參與的品牌設計專案。開放企業專案委託與長期設計合作。</p>
+        <div class="intro-actions">
+            <a class="archive-link" href="#services">探索合作項目 <span aria-hidden="true">↓</span></a>
+            <a class="archive-link primary" href="#contact">洽談合作 <span aria-hidden="true">↗</span></a>
+        </div>
     </section>
 
     <section id="catalogs">
@@ -477,6 +539,11 @@
             <div class="catalog-text-card">
                 <span class="brand-badge">ALFA ROMEO</span>
                 <p>採用深邃的暗黑基調與科技網格，烘托 Alfa Romeo 純粹的義式競技靈魂。在極致緊湊的版面中，透過高對比的色彩配置（紅/白/黑）與嚴謹的資訊分層，將繁複的駕馭模式與安全科技轉化為直覺的視覺動線，完美展現性能與工藝的結合。</p>
+                <dl class="project-facts">
+                    <div><dt>設計範疇</dt><dd>型錄編輯設計</dd></div>
+                    <div><dt>設計重點</dt><dd>駕馭模式、安全科技與資訊分層</dd></div>
+                    <div><dt>成果形式</dt><dd>實體車輛型錄</dd></div>
+                </dl>
             </div>
         </article>
 
@@ -490,6 +557,11 @@
             <div class="catalog-text-card">
                 <span class="brand-badge">PEUGEOT</span>
                 <p>以法式前衛的幾何切割手法，完整駕馭 Peugeot 龐雜的科技與規格資訊。透過靈活的折口版面編排與大膽的視覺引導，讓硬派的機械透視圖與洗鍊的車身線條在頁面中優雅共存，展現獅王般大氣且精細的品牌語彙。</p>
+                <dl class="project-facts">
+                    <div><dt>設計範疇</dt><dd>型錄編輯設計</dd></div>
+                    <div><dt>設計重點</dt><dd>產品規格、技術圖示與跨頁編排</dd></div>
+                    <div><dt>成果形式</dt><dd>實體車輛型錄</dd></div>
+                </dl>
             </div>
         </article>
 
@@ -503,6 +575,11 @@
             <div class="catalog-text-card">
                 <span class="brand-badge">JEEP</span>
                 <p>捨棄繁瑣的裝飾與框架，讓極具張力的壯闊地景成為版面主角。透過無邊際的滿版跨頁影像與強而有力的標題，將 Jeep 無畏邊界的硬派越野精神植入視覺深處，創造出如同翻閱頂級戶外探險雜誌般的沉浸式閱讀體驗。</p>
+                <dl class="project-facts">
+                    <div><dt>設計範疇</dt><dd>型錄編輯設計</dd></div>
+                    <div><dt>設計重點</dt><dd>品牌影像、標題層級與跨頁構圖</dd></div>
+                    <div><dt>成果形式</dt><dd>實體車輛型錄</dd></div>
+                </dl>
             </div>
         </article>
 
@@ -513,8 +590,13 @@
                 </div>
             </div>
             <div class="catalog-text-card">
-                <span class="brand-badge">CITROEN</span>
-                <p>運用明亮溫潤的色調與靈活的區塊劃分，呼應 Citroen 舒適活潑的家庭休旅定位。將龐大繁雜的配備表與空間機能，轉化為友善且具呼吸感的閱讀節奏，並巧妙穿插生活情境攝影，精準傳遞「舒適隨心」的法式浪漫哲學。</p>
+                <span class="brand-badge">CITROËN</span>
+                <p>運用明亮溫潤的色調與靈活的區塊劃分，呼應 Citroën 舒適活潑的家庭休旅定位。將龐大繁雜的配備表與空間機能，轉化為友善且具呼吸感的閱讀節奏，並巧妙穿插生活情境攝影，精準傳遞「舒適隨心」的法式浪漫哲學。</p>
+                <dl class="project-facts">
+                    <div><dt>設計範疇</dt><dd>型錄編輯設計</dd></div>
+                    <div><dt>設計重點</dt><dd>配備資訊、空間機能與情境影像</dd></div>
+                    <div><dt>成果形式</dt><dd>實體車輛型錄</dd></div>
+                </dl>
             </div>
         </article>
     </section>
@@ -533,33 +615,66 @@
             </div>
             <div class="mascot-text-row">
                 <span class="brand-badge">PEUGEOT</span>
-                <p>將 Peugeot 充滿力量的獅子意象轉化為具親和力的絨毛玩偶。在 2D 轉 3D 的過程中，精準微調吻部凸出比例與鬃毛層次，確保實體化後依然保有品牌的驕傲與可愛的平衡。精準挑選絨毛材質的長度與色票，將平面的高彩度無縫轉換至實體布料，解決印刷色與紡織品間的色差挑戰。</p>
+                <div class="mascot-description"><p>將 Peugeot 充滿力量的獅子意象轉化為具親和力的絨毛玩偶。在 2D 轉 3D 的過程中，精準微調吻部凸出比例與鬃毛層次，確保實體化後依然保有品牌的驕傲與可愛的平衡。精準挑選絨毛材質的長度與色票，將平面的高彩度無縫轉換至實體布料，解決印刷色與紡織品間的色差挑戰。</p>
+                <dl class="project-facts mascot-facts">
+                    <div><dt>設計範疇</dt><dd>角色設計與立體化轉換</dd></div>
+                    <div><dt>設計重點</dt><dd>造型比例、絨毛材質及色彩轉譯</dd></div>
+                    <div><dt>成果形式</dt><dd>平面角色與實體絨毛玩偶</dd></div>
+                </dl></div>
             </div>
         </article>
     </section>
 
     <section id="digital-visuals">
         <div class="section-header">
-            <span class="section-num">03 / DIGITAL</span>
-            <h2 class="section-title">數位宣傳與視覺合成</h2>
-            <h3 class="section-en-title">Visual Layout</h3>
+            <span class="section-num">03 / CAMPAIGN</span>
+            <h2 class="section-title">品牌行銷與視覺應用</h2>
+            <h3 class="section-en-title">Campaign Visuals</h3>
         </div>
         
-        <p class="bento-intro">在緊密的幾何邊界內，展現橫跨四大品牌的視覺火力。從 Alfa Romeo 的競速熱血、Peugeot 的法式前衛，到 Citroen 的活潑。精準切換品牌調性，產出符合各平台規範的高張力數位視覺。</p>
+        <p class="bento-intro">在不同品牌的視覺規範下，依據宣傳情境與媒材調整資訊層級、構圖及影像表現。案例涵蓋數位宣傳、品牌發表邀請卡、電子賀卡、戶外看板及實體海報，呈現跨通路的商業視覺應用。</p>
 
         <div class="bento-box">
-            <div class="bento-item bento-wide"><img src="./images/B/poster04.jpg" loading="lazy" alt="Alfa Romeo 網路用圖"></div>
-            <div class="bento-item bento-wide"><img src="./images/B/poster05.jpg" loading="lazy" alt="Alfa Romeo 品牌發表邀請卡"></div>   
-            <div class="bento-item bento-wide"><img src="./images/B/poster06.jpg" loading="lazy" alt="Alfa Romeo 電子賀卡"></div>   
-            <div class="bento-item bento-wide"><img src="./images/B/poster07.jpg" loading="lazy" alt="電子賀卡"></div>   
-            <div class="bento-item bento-wide"><img src="./images/B/poster08.jpg" loading="lazy" alt="電子賀卡"></div>
-            <div class="bento-item bento-wide"><img src="./images/B/poster11.jpg" loading="lazy" alt="Peugeot 戶外看板"></div>
-            <div class="bento-item bento-tall"><img src="./images/B/poster01.jpg" loading="lazy" alt="Peugeot 海報"></div>
-            <div class="bento-item bento-wide"><img src="./images/B/poster02.jpg" loading="lazy" alt="Citroen 海報"></div>
-            <div class="bento-item bento-square"><img src="./images/B/poster03.jpg" loading="lazy" alt="Peugeot 海報"></div>      
-            <div class="bento-item bento-tall"><img src="./images/B/poster09.jpg" loading="lazy" alt="Citroen 海報"></div>
-            <div class="bento-item bento-square"><img src="./images/B/poster10.jpg" loading="lazy" alt="Peugeot 海報"></div>
+            <div class="bento-item bento-wide"><img src="./images/B/poster04.jpg" loading="lazy" alt="Alfa Romeo 網路用圖"><span class="gallery-caption">Alfa Romeo 網路用圖</span></div>
+            <div class="bento-item bento-wide"><img src="./images/B/poster05.jpg" loading="lazy" alt="Alfa Romeo 品牌發表邀請卡"><span class="gallery-caption">Alfa Romeo 品牌發表邀請卡</span></div>   
+            <div class="bento-item bento-wide"><img src="./images/B/poster06.jpg" loading="lazy" alt="Alfa Romeo 電子賀卡"><span class="gallery-caption">Alfa Romeo 電子賀卡</span></div>   
+            <div class="bento-item bento-wide"><img src="./images/B/poster07.jpg" loading="lazy" alt="電子賀卡"><span class="gallery-caption">電子賀卡</span></div>   
+            <div class="bento-item bento-wide"><img src="./images/B/poster08.jpg" loading="lazy" alt="電子賀卡"><span class="gallery-caption">電子賀卡</span></div>
+            <div class="bento-item bento-wide"><img src="./images/B/poster11.jpg" loading="lazy" alt="Peugeot 戶外看板"><span class="gallery-caption">Peugeot 戶外看板</span></div>
+            <div class="bento-item bento-tall"><img src="./images/B/poster01.jpg" loading="lazy" alt="Peugeot 海報"><span class="gallery-caption">Peugeot 海報</span></div>
+            <div class="bento-item bento-wide"><img src="./images/B/poster02.jpg" loading="lazy" alt="Citroën 海報"><span class="gallery-caption">Citroën 海報</span></div>
+            <div class="bento-item bento-square"><img src="./images/B/poster03.jpg" loading="lazy" alt="Peugeot 海報"><span class="gallery-caption">Peugeot 海報</span></div>      
+            <div class="bento-item bento-tall"><img src="./images/B/poster09.jpg" loading="lazy" alt="Citroën 海報"><span class="gallery-caption">Citroën 海報</span></div>
+            <div class="bento-item bento-square"><img src="./images/B/poster10.jpg" loading="lazy" alt="Peugeot 海報"><span class="gallery-caption">Peugeot 海報</span></div>
         </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <span class="section-num">04 / SERVICES</span>
+            <h2 class="section-title">企業設計合作</h2>
+            <h3 class="section-en-title">Services</h3>
+        </div>
+        <p class="service-intro">從單次專案到長期設計支援，依據品牌規範、需求與交付範圍，提供適合企業及行銷團隊的合作方式。</p>
+        <div class="services-grid">
+            <article class="service-item"><span class="service-index">01 — EDITORIAL</span><h3>型錄與資訊設計</h3><p>產品型錄、企業簡介、品牌刊物、產品規格與多頁資訊排版。</p></article>
+            <article class="service-item"><span class="service-index">02 — CAMPAIGN</span><h3>活動與行銷視覺</h3><p>活動主視覺、邀請卡、海報、數位廣告及跨尺寸延伸設計。</p></article>
+            <article class="service-item"><span class="service-index">03 — APPLICATION</span><h3>實體物料與周邊</h3><p>展場背板、戶外看板、印刷文宣、角色設計及品牌周邊視覺。</p></article>
+            <article class="service-item"><span class="service-index">04 — PARTNERSHIP</span><h3>長期設計支援</h3><p>企業、廣告代理商與行銷團隊的固定設計合作及專案外包支援。</p></article>
+        </div>
+        <div class="collaboration-note"><span>PROJECT-BASED / ONGOING</span><p>可依專案需求洽談單次委託或定期合作；交期、交付項目及報價依實際需求確認。</p></div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-panel">
+            <span class="contact-kicker">05 / CONTACT — AVAILABLE FOR PROJECTS</span>
+            <h2>Let's work<br>together.</h2>
+            <div class="contact-detail">
+                <p>歡迎企業、品牌與行銷團隊洽談。<br>來信可簡單提供專案類型、預計交期與需求，讓我們開始討論。</p>
+                <a class="contact-email" href="mailto:trista1793@gmail.com?subject=%E4%BC%81%E6%A5%AD%E8%A8%AD%E8%A8%88%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2">trista1793@gmail.com <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <footer class="archive-footer"><span>NI / CORPORATE VISUAL ARCHIVE</span><a href="./index.html">返回完整作品集 ↗</a></footer>
     </section>
 
     <script>
