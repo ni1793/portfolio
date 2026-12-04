@@ -209,29 +209,11 @@
     .momo-hero-eyes.momo-is-blinking .momo-hero-lids { animation: none; transform: scaleY(.10); }
 }
 
-.momo-hero-eyes { --momo-hover-scale: 1; }
 .momo-eye-sway {
     display: block;
     line-height: 0;
     pointer-events: none;
     transform: translate(var(--momo-sway-x, 0px),var(--momo-sway-y, 0px)) rotate(var(--momo-sway-tilt,0deg));
-}
-.momo-hero-eyes svg {
-    transform: scale(var(--momo-hover-scale));
-    transform-origin: center;
-    transition: transform 170ms cubic-bezier(.24,.7,.32,1);
-}
-@media (hover: hover) and (pointer: fine) {
-    .momo-hero-eyes:hover { --momo-hover-scale: 1.105; }
-}
-.momo-hero-eyes.momo-is-bumping svg { animation: momo-eyes-bump 340ms cubic-bezier(.24,.7,.32,1) both; }
-@keyframes momo-eyes-bump {
-    0%,100% { transform: scale(var(--momo-hover-scale)); }
-    40% { transform: scale(1.16); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .momo-hero-eyes svg { transition: none; }
-    .momo-hero-eyes.momo-is-bumping svg { animation: none; transform: scale(1.11); }
 }
     </style>
 </head>
@@ -285,7 +267,7 @@
     </section>
 
     <div class="corporate-link-wrapper">
-            <button type="button" class="momo-hero-eyes" id="momo-archive-eyes" aria-label="讓墨墨的眼睛放大">
+            <button type="button" class="momo-hero-eyes" id="momo-archive-eyes" aria-label="逗一下墨墨的眼睛">
                 <span class="momo-eye-sway" aria-hidden="true">
                 <svg viewBox="0 0 104 45" width="104" height="45" aria-hidden="true" focusable="false">
                     <defs>
@@ -531,86 +513,152 @@
     if (!eyes) return;
     const graphic = eyes.querySelector('svg');
     const sway = eyes.querySelector('.momo-eye-sway');
-    let bumpTimer = 0;
-    const mouse = matchMedia('(any-pointer: fine)');
+    const pupils = Array.from(graphic.querySelectorAll('.momo-hero-pupil ellipse'));
+    const whites = Array.from(graphic.querySelectorAll('.momo-hero-eye-white'));
+    const masks = ['momo-archive-left-clip','momo-archive-right-clip'].map(id => document.getElementById(id).querySelector('path'));
+    const outline = graphic.querySelector('.momo-hero-eye-line');
+    const fine = matchMedia('(any-pointer: fine)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let point = null, box = null, frame = 0, release = 0, idle = 0, visible = false, noticed = false;
-    let x = 0, y = 0, targetX = 0, targetY = 0;
-
-    function blink() {
-        clearTimeout(release);
-        eyes.classList.remove('momo-is-blinking');
-        void graphic.getBoundingClientRect().width;
-        eyes.classList.add('momo-is-blinking');
-        release = setTimeout(() => eyes.classList.remove('momo-is-blinking'), reduced.matches ? 155 : 300);
+    const state = { x:0, y:0, open:0 };
+    const target = { x:0, y:0, open:0 };
+    let visible = false, hover = false, pressed = false, point = null, rect = null;
+    let raf = 0, prev = 0, pressTimer = 0, glanceTimer = 0, blinkTimer = 0, blinkRelease = 0, side = -1;
+    const f = n => n.toFixed(2);
+    function draw() {
+        const v = state.open;
+        const left = 'M8 13.5 Q25 '+f(15 - 18.5*v)+' 45.5 21';
+        const right = 'M57.5 20.3 Q77 '+f(20.9 - 18.5*v)+' 96 25.3';
+        const shapes = [
+            left+' C40 '+f(29.2+v)+' 32.8 '+f(32+v)+' 24.1 '+f(29.9+v*.6)+' C16.5 28 10.5 23.4 8 13.5Z',
+            right+' C91 '+f(33+v)+' 83.4 '+f(36+v)+' 74.8 '+f(34.7+v*.6)+' C66.5 33.3 60.2 28.4 57.5 20.3Z'
+        ];
+        outline.setAttribute('d', left+' '+right);
+        for (let i=0;i<2;i++) {
+            whites[i].setAttribute('d',shapes[i]);
+            masks[i].setAttribute('d',shapes[i]);
+            pupils[i].setAttribute('rx',f(5.7-1.45*v));
+            pupils[i].setAttribute('ry',f(6.9-1.55*v));
+            pupils[i].setAttribute('cy',f((i ? 24.8 : 19.9) - 2.05*v));
+        }
+        eyes.style.setProperty('--hero-gaze-x', f(state.x)+'px');
+        eyes.style.setProperty('--hero-gaze-y', f(state.y)+'px');
+        sway.style.setProperty('--momo-sway-x', f(state.x*.72)+'px');
+        sway.style.setProperty('--momo-sway-y', f(state.y*.55)+'px');
+        sway.style.setProperty('--momo-sway-tilt', f(state.x*.35)+'deg');
     }
-    function scheduleBlink(delay) {
-        clearTimeout(idle);
-        if (!visible || reduced.matches || document.hidden) return;
-        idle = setTimeout(() => { blink(); scheduleBlink(6800 + Math.random() * 3000); }, delay);
+    function paint(t) {
+        raf=0;
+        const dt = Math.min(44,prev ? t-prev : 16);
+        prev=t;
+        let changed=false;
+        for (const key of ['x','y','open']) {
+            const d=target[key]-state[key];
+            if (Math.abs(d)<.009 || reduced.matches) state[key]=target[key];
+            else {
+                const duration=key==='open' ? (d>0 ? 66 : 139) : 135;
+                state[key] += d*(1-Math.exp(-dt/duration));
+                changed=true;
+            }
+        }
+        draw();
+        if(changed) raf=requestAnimationFrame(paint);
+        else prev=0;
+    }
+    function update() {
+        if(reduced.matches) {
+            Object.assign(state,target);
+            draw();
+        } else if(!raf) raf=requestAnimationFrame(paint);
+    }
+    function expression() {
+        target.open=pressed ? 1 : hover ? .80 : 0;
+        update();
     }
     function aim() {
-        if (!point || !visible || reduced.matches || !mouse.matches) return;
-        box ??= eyes.getBoundingClientRect();
-        const dx = point[0] - box.left - box.width * .5;
-        const dy = point[1] - box.top - box.height * .50;
-        const length = Math.hypot(dx, dy);
-        const d = Math.max(52, length);
-        targetX = 7.0 * dx / d;
-        targetY = 3.6 * dy / d;
-        if (!frame) frame = requestAnimationFrame(track);
+        if(!visible || !point || !fine.matches || reduced.matches) return;
+        rect ??= eyes.getBoundingClientRect();
+        const dx=point[0]-rect.left-rect.width*.5;
+        const dy=point[1]-rect.top-rect.height*.5;
+        const d=Math.max(54,Math.hypot(dx,dy));
+        target.x=7*dx/d; target.y=3.6*dy/d;
+        update();
     }
-    function track() {
-        frame = 0;
-        if (!visible || reduced.matches) return;
-        const dx = targetX - x, dy = targetY - y;
-        if (Math.abs(dx) + Math.abs(dy) < .06) { x = targetX; y = targetY; }
-        else { x += dx * .24; y += dy * .24; frame = requestAnimationFrame(track); }
-        eyes.style.setProperty('--hero-gaze-x', x.toFixed(2) + 'px');
-        eyes.style.setProperty('--hero-gaze-y', y.toFixed(2) + 'px');
-        sway.style.setProperty('--momo-sway-x', (x * .78).toFixed(2) + 'px');
-        sway.style.setProperty('--momo-sway-y', (y * .70).toFixed(2) + 'px');
-        sway.style.setProperty('--momo-sway-tilt', (x * .48).toFixed(2) + 'deg');
+    function blinkAfter(delay) {
+        clearTimeout(blinkTimer);
+        if(!visible || reduced.matches || document.hidden) return;
+        blinkTimer=setTimeout(() => {
+            if(!pressed && !hover) {
+                eyes.classList.add('momo-is-blinking');
+                clearTimeout(blinkRelease);
+                blinkRelease=setTimeout(()=>eyes.classList.remove('momo-is-blinking'),310);
+            }
+            blinkAfter(5700+Math.random()*1700);
+        },delay);
+    }
+    function glanceAfter(delay) {
+        clearTimeout(glanceTimer);
+        if(!visible || fine.matches || reduced.matches || document.hidden) return;
+        glanceTimer=setTimeout(() => {
+            if (pressed) { glanceAfter(2400); return; }
+            side *= -1;
+            target.x=side*7.0;
+            target.y=-2.2;
+            update();
+            glanceTimer=setTimeout(() => {
+                target.x=-side*2.2;
+                target.y=0;
+                update();
+                glanceAfter(3500);
+            },1000);
+        },delay);
     }
     function reset() {
-        point = null; box = null;
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0; x = y = targetX = targetY = 0;
-        for (const prop of ['--hero-gaze-x','--hero-gaze-y']) eyes.style.removeProperty(prop);
-        for (const prop of ['--momo-sway-x','--momo-sway-y','--momo-sway-tilt']) sway.style.removeProperty(prop);
+        point=null; rect=null; hover=false; pressed=false;
+        clearTimeout(pressTimer);
+        target.x=0; target.y=0; target.open=0;
+        update();
     }
-    function relayout() { box = null; aim(); }
-    window.addEventListener('pointermove', event => {
-        if (!visible || !mouse.matches || reduced.matches || event.pointerType === 'touch') return;
-        point = [event.clientX, event.clientY];
-        aim();
-    }, {passive:true});
-    window.addEventListener('scroll', relayout, {passive:true});
-    window.addEventListener('resize', relayout, {passive:true});
-    eyes.addEventListener('click', () => {
-        clearTimeout(bumpTimer);
-        clearTimeout(release);
-        eyes.classList.remove('momo-is-blinking', 'momo-is-bumping');
-        void graphic.getBoundingClientRect().width;
-        eyes.classList.add('momo-is-bumping');
-        bumpTimer = setTimeout(() => eyes.classList.remove('momo-is-bumping'), reduced.matches ? 165 : 350);
-        scheduleBlink(6400);
+    function visibility(on) {
+        visible=on && !document.hidden;
+        if(!visible) reset();
+        blinkAfter(2800);
+        glanceAfter(430);
+    }
+    eyes.addEventListener('pointerenter',e=>{
+        if(e.pointerType==='touch' || !fine.matches) return;
+        hover=true; expression();
     });
-    document.documentElement.addEventListener('pointerleave', reset);
-    window.addEventListener('blur', reset);
-    mouse.addEventListener('change', reset);
-    reduced.addEventListener('change', () => { reset(); scheduleBlink(4700); });
-    document.addEventListener('visibilitychange', () => scheduleBlink(4700));
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            if (visible) { scheduleBlink(noticed ? 4600 : 2450); noticed = true; }
-            else { reset(); clearTimeout(idle); }
-        });
-        observer.observe(eyes);
-    } else {
-        visible = true; scheduleBlink(2450);
-    }
+    eyes.addEventListener('pointerleave',()=>{hover=false;expression();});
+    eyes.addEventListener('click', () => {
+        clearTimeout(pressTimer);
+        clearTimeout(blinkRelease);
+        eyes.classList.remove('momo-is-blinking');
+        pressed=true;
+        if(!fine.matches) {
+            target.x=0;target.y=-1.1;
+            glanceAfter(2900);
+        }
+        expression();
+        pressTimer=setTimeout(()=>{pressed=false;expression();},fine.matches ? 285 : 485);
+        blinkAfter(4500);
+    });
+    window.addEventListener('pointermove', e => {
+        if(!visible || !fine.matches || reduced.matches || e.pointerType==='touch') return;
+        point=[e.clientX,e.clientY]; aim();
+    },{passive:true});
+    const relayout=()=>{rect=null;aim();};
+    window.addEventListener('scroll',relayout,{passive:true});
+    window.addEventListener('resize',relayout,{passive:true});
+    document.documentElement.addEventListener('pointerleave',reset);
+    window.addEventListener('blur',reset);
+    fine.addEventListener('change',()=>{reset();glanceAfter(430);});
+    reduced.addEventListener('change',()=>{reset();blinkAfter(2800);glanceAfter(430);});
+    let inView=true;
+    if('IntersectionObserver' in window) {
+        inView=false;
+        new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;visibility(inView);},{threshold:.3}).observe(eyes);
+    } else visibility(true);
+    document.addEventListener('visibilitychange',()=>visibility(inView));
 })();
     </script>
 </body>
