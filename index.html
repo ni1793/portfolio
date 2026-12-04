@@ -160,6 +160,80 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style id="momo-hero-style">
+/* Specimen 00, peeking above Corporate Archive. */
+.momo-hero-eyes {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 17px);
+    left: 50%;
+    transform: translateX(-50%);
+    inline-size: 132px;
+    block-size: 56px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    color: #c3c48c;
+    border: 0;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+}
+.momo-hero-eyes svg { display: block; width: 108px; height: auto; overflow: visible; filter: drop-shadow(0 1px 1px #111a); }
+.momo-hero-eyes:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.momo-hero-eye-white { fill: #e1d4b4; stroke: currentColor; stroke-width: 1.15; }
+.momo-hero-eye-line { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; }
+.momo-hero-pupil {
+    fill: #332a22;
+    transform: translate(var(--hero-gaze-x, 0px), var(--hero-gaze-y, 0px));
+}
+.momo-hero-catchlight { fill: #f4e4c7; opacity: .65; }
+.momo-hero-lids {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scaleY(1);
+    transition: transform 190ms ease-out;
+}
+.momo-hero-eyes.momo-is-blinking .momo-hero-lids { animation: momo-hero-blink 280ms ease-in-out both; }
+@keyframes momo-hero-blink {
+    0%,100% { transform: scaleY(1); }
+    39%,53% { transform: scaleY(.10); }
+    81% { transform: scaleY(1.035); }
+}
+@media (max-width:768px) {
+    .momo-hero-eyes { bottom: calc(100% + 10px); inline-size: 104px; block-size: 46px; }
+    .momo-hero-eyes svg { width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .momo-hero-lids { transition: none; }
+    .momo-hero-eyes.momo-is-blinking .momo-hero-lids { animation: none; transform: scaleY(.10); }
+}
+
+.momo-hero-eyes { --momo-hover-scale: 1; }
+.momo-eye-sway {
+    display: block;
+    line-height: 0;
+    pointer-events: none;
+    transform: translate(var(--momo-sway-x, 0px),var(--momo-sway-y, 0px)) rotate(var(--momo-sway-tilt,0deg));
+}
+.momo-hero-eyes svg {
+    transform: scale(var(--momo-hover-scale));
+    transform-origin: center;
+    transition: transform 170ms cubic-bezier(.24,.7,.32,1);
+}
+@media (hover: hover) and (pointer: fine) {
+    .momo-hero-eyes:hover { --momo-hover-scale: 1.105; }
+}
+.momo-hero-eyes.momo-is-bumping svg { animation: momo-eyes-bump 340ms cubic-bezier(.24,.7,.32,1) both; }
+@keyframes momo-eyes-bump {
+    0%,100% { transform: scale(var(--momo-hover-scale)); }
+    40% { transform: scale(1.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .momo-hero-eyes svg { transition: none; }
+    .momo-hero-eyes.momo-is-bumping svg { animation: none; transform: scale(1.11); }
+}
+    </style>
 </head>
 <body>
 
@@ -211,6 +285,27 @@
     </section>
 
     <div class="corporate-link-wrapper">
+            <button type="button" class="momo-hero-eyes" id="momo-archive-eyes" aria-label="讓墨墨的眼睛放大">
+                <span class="momo-eye-sway" aria-hidden="true">
+                <svg viewBox="0 0 104 45" width="104" height="45" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="momo-archive-left-clip"><path d="M8 13.5 Q25 15 45.5 21 C40 29.2 32.8 32 24.1 29.9 C16.5 28 10.5 23.4 8 13.5Z"/></clipPath>
+                        <clipPath id="momo-archive-right-clip"><path d="M57.5 20.3 Q77 20.9 96 25.3 C91 33 83.4 36 74.8 34.7 C66.5 33.3 60.2 28.4 57.5 20.3Z"/></clipPath>
+                    </defs>
+                    <g class="momo-hero-lids">
+                        <path class="momo-hero-eye-white" d="M8 13.5 Q25 15 45.5 21 C40 29.2 32.8 32 24.1 29.9 C16.5 28 10.5 23.4 8 13.5Z"/>
+                        <path class="momo-hero-eye-white" d="M57.5 20.3 Q77 20.9 96 25.3 C91 33 83.4 36 74.8 34.7 C66.5 33.3 60.2 28.4 57.5 20.3Z"/>
+                        <g clip-path="url(#momo-archive-left-clip)">
+                            <g class="momo-hero-pupil"><ellipse cx="29.4" cy="19.9" rx="5.7" ry="6.9"/><circle class="momo-hero-catchlight" cx="27.6" cy="18.5" r="1.05"/></g>
+                        </g>
+                        <g clip-path="url(#momo-archive-right-clip)">
+                            <g class="momo-hero-pupil"><ellipse cx="79.8" cy="24.8" rx="5.7" ry="6.9"/><circle class="momo-hero-catchlight" cx="78" cy="23.5" r="1.05"/></g>
+                        </g>
+                        <path class="momo-hero-eye-line" d="M8 13.5 Q25 15 45.5 21 M57.5 20.3 Q77 20.9 96 25.3"/>
+                    </g>
+                </svg>
+                </span>
+            </button>
     <a href="./corporate.html" class="btn-corporate-archive">
         <span class="btn-title">Corporate Archive</span>
         <span class="btn-divider"></span>
@@ -430,5 +525,93 @@
     }
 })();
 </script>
+    <script id="momo-hero-motion">
+(() => {
+    const eyes = document.getElementById('momo-archive-eyes');
+    if (!eyes) return;
+    const graphic = eyes.querySelector('svg');
+    const sway = eyes.querySelector('.momo-eye-sway');
+    let bumpTimer = 0;
+    const mouse = matchMedia('(any-pointer: fine)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let point = null, box = null, frame = 0, release = 0, idle = 0, visible = false, noticed = false;
+    let x = 0, y = 0, targetX = 0, targetY = 0;
+
+    function blink() {
+        clearTimeout(release);
+        eyes.classList.remove('momo-is-blinking');
+        void graphic.getBoundingClientRect().width;
+        eyes.classList.add('momo-is-blinking');
+        release = setTimeout(() => eyes.classList.remove('momo-is-blinking'), reduced.matches ? 155 : 300);
+    }
+    function scheduleBlink(delay) {
+        clearTimeout(idle);
+        if (!visible || reduced.matches || document.hidden) return;
+        idle = setTimeout(() => { blink(); scheduleBlink(6800 + Math.random() * 3000); }, delay);
+    }
+    function aim() {
+        if (!point || !visible || reduced.matches || !mouse.matches) return;
+        box ??= eyes.getBoundingClientRect();
+        const dx = point[0] - box.left - box.width * .5;
+        const dy = point[1] - box.top - box.height * .50;
+        const length = Math.hypot(dx, dy);
+        const d = Math.max(52, length);
+        targetX = 7.0 * dx / d;
+        targetY = 3.6 * dy / d;
+        if (!frame) frame = requestAnimationFrame(track);
+    }
+    function track() {
+        frame = 0;
+        if (!visible || reduced.matches) return;
+        const dx = targetX - x, dy = targetY - y;
+        if (Math.abs(dx) + Math.abs(dy) < .06) { x = targetX; y = targetY; }
+        else { x += dx * .24; y += dy * .24; frame = requestAnimationFrame(track); }
+        eyes.style.setProperty('--hero-gaze-x', x.toFixed(2) + 'px');
+        eyes.style.setProperty('--hero-gaze-y', y.toFixed(2) + 'px');
+        sway.style.setProperty('--momo-sway-x', (x * .78).toFixed(2) + 'px');
+        sway.style.setProperty('--momo-sway-y', (y * .70).toFixed(2) + 'px');
+        sway.style.setProperty('--momo-sway-tilt', (x * .48).toFixed(2) + 'deg');
+    }
+    function reset() {
+        point = null; box = null;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0; x = y = targetX = targetY = 0;
+        for (const prop of ['--hero-gaze-x','--hero-gaze-y']) eyes.style.removeProperty(prop);
+        for (const prop of ['--momo-sway-x','--momo-sway-y','--momo-sway-tilt']) sway.style.removeProperty(prop);
+    }
+    function relayout() { box = null; aim(); }
+    window.addEventListener('pointermove', event => {
+        if (!visible || !mouse.matches || reduced.matches || event.pointerType === 'touch') return;
+        point = [event.clientX, event.clientY];
+        aim();
+    }, {passive:true});
+    window.addEventListener('scroll', relayout, {passive:true});
+    window.addEventListener('resize', relayout, {passive:true});
+    eyes.addEventListener('click', () => {
+        clearTimeout(bumpTimer);
+        clearTimeout(release);
+        eyes.classList.remove('momo-is-blinking', 'momo-is-bumping');
+        void graphic.getBoundingClientRect().width;
+        eyes.classList.add('momo-is-bumping');
+        bumpTimer = setTimeout(() => eyes.classList.remove('momo-is-bumping'), reduced.matches ? 165 : 350);
+        scheduleBlink(6400);
+    });
+    document.documentElement.addEventListener('pointerleave', reset);
+    window.addEventListener('blur', reset);
+    mouse.addEventListener('change', reset);
+    reduced.addEventListener('change', () => { reset(); scheduleBlink(4700); });
+    document.addEventListener('visibilitychange', () => scheduleBlink(4700));
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) { scheduleBlink(noticed ? 4600 : 2450); noticed = true; }
+            else { reset(); clearTimeout(idle); }
+        });
+        observer.observe(eyes);
+    } else {
+        visible = true; scheduleBlink(2450);
+    }
+})();
+    </script>
 </body>
 </html>
